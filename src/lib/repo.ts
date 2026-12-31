@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 import { useDataStore, type NewLinkInput } from "./store";
 import { toast } from "./toast";
-import type { Link, Topic } from "./types";
+import type { Link, LinkMetadata, Topic } from "./types";
 
 const SAVE_FAILED = "Couldn't save that. Try again.";
 
@@ -22,6 +22,7 @@ type LinkRow = {
   note: string;
   topic_id: string | null;
   keywords: string[];
+  meta_checked: boolean;
   created_at: string;
 };
 
@@ -36,6 +37,7 @@ function mapLink(row: LinkRow): Link {
     title: row.title,
     domain: row.domain,
     imageUrl: row.image_url,
+    metaChecked: row.meta_checked,
     note: row.note,
     topicId: row.topic_id,
     keywords: row.keywords,
@@ -57,6 +59,7 @@ function toLinkInsert(link: Link, createdAt?: string) {
     note: link.note,
     topic_id: link.topicId,
     keywords: link.keywords,
+    meta_checked: link.metaChecked,
     ...(createdAt ? { created_at: createdAt } : {}),
   };
 }
@@ -147,6 +150,7 @@ export const repo = {
       title: input.title,
       domain: input.domain,
       imageUrl: input.imageUrl ?? null,
+      metaChecked: false,
       note: input.note ?? "",
       topicId: input.topicId ?? null,
       keywords: input.keywords ?? [],
@@ -171,6 +175,7 @@ export const repo = {
         ...(patch.title !== undefined ? { title: patch.title } : {}),
         ...(patch.domain !== undefined ? { domain: patch.domain } : {}),
         ...(patch.imageUrl !== undefined ? { image_url: patch.imageUrl } : {}),
+        ...(patch.metaChecked !== undefined ? { meta_checked: patch.metaChecked } : {}),
         ...(patch.note !== undefined ? { note: patch.note } : {}),
         ...(patch.topicId !== undefined ? { topic_id: patch.topicId } : {}),
         ...(patch.keywords !== undefined ? { keywords: patch.keywords } : {}),

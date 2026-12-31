@@ -11,10 +11,17 @@ export interface Link {
   title: string;
   domain: string;
   imageUrl: string | null;
+  metaChecked: boolean;
   note: string; // one-line reminder of why it was saved
   topicId: string | null; // null = Unsorted
   keywords: string[];
   createdAt: number;
+}
+
+export interface LinkMetadata {
+  title: string | null;
+  image: string | null;
+  domain: string;
 }
 
 export type ViewSelection =
